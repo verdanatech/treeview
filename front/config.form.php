@@ -22,46 +22,28 @@
  * You should have received a copy of the GNU General Public License
  * along with TreeView. If not, see <http://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2007-2022 by Teclib'.
+ * @copyright Copyright (C) 2007-2023 by Teclib'.
  * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
  * @link      https://github.com/pluginsGLPI/treeview
  * -------------------------------------------------------------------------
  */
 
-include ('../../../inc/includes.php');
-
+Session::checkRight('config', UPDATE);
 
 $config = new PluginTreeviewConfig();
-if (isset($_POST["update"])) {
-   $config->update($_POST);
-   Html::back();
-
+if (isset($_POST['update'])) {
+    $config->update($_POST);
+    Html::back();
+} elseif (Plugin::isPluginActive('treeview')) {
+    Html::header(PluginTreeviewConfig::getTypeName(), $_SERVER['PHP_SELF'], 'config', 'plugin');
+    $config->showForm(1);
 } else {
-
-   $plugin = new Plugin();
-   if ($plugin->isInstalled("treeview") && $plugin->isActivated("treeview")) {
-
-      Html::header(PluginTreeviewConfig::getTypeName(),
-                $_SERVER['PHP_SELF'],
-                "plugins",
-                "plugintreeviewpreference",
-                "config");
-      $config->showForm(1);
-
-   } else {
-
-      Html::header(__('Setup'),
-                $_SERVER['PHP_SELF'],
-                "plugins",
-                "plugintreeviewpreference",
-                "config");
-
-      // Get the configuration from the database and show it
-      echo " <script type='text/javascript'>
+    Html::header(__s('Setup'), $_SERVER['PHP_SELF'], 'config', 'plugin');
+    // close frame if open
+    echo " <script type='text/javascript'>
          if (top != self)
          top.location = self.location;
          </script>";
-   }
 }
 
 Html::footer();

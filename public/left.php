@@ -22,40 +22,48 @@
  * You should have received a copy of the GNU General Public License
  * along with TreeView. If not, see <http://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2007-2022 by Teclib'.
+ * @copyright Copyright (C) 2007-2023 by Teclib'.
  * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
  * @link      https://github.com/pluginsGLPI/treeview
  * -------------------------------------------------------------------------
  */
 
-include ('../../inc/includes.php');
-
 Session::checkLoginUser();
 
-$treeview_url = Plugin::getWebDir('treeview');
+/**
+ * @var array $CFG_GLPI
+ */
+global $CFG_GLPI;
 
-Html::includeHeader("TreeView");
+Html::includeHeader('TreeView');
 
 echo "<body style='overflow:auto; overflow:initial;'>";
 // Title bar
-echo '<div id=explorer_bar>';
-echo '<div id=explorer_title>'.sprintf(__('%1$s - %2$s'), "GLPI", __('Tree view', 'treeview'));
+echo '<div id="explorer_bar" class="d-flex justify-content-between align-items-center  border-bottom">';
+echo '<div id=explorer_title>';
+echo '<i class="ti ti-sitemap me-2"></i>';
+echo '<span class="menu-label">' . __s('Tree view', 'treeview') . '</span>';
 echo '</div>';
-echo "<div id=explorer_close>";
-echo "<img border=0 src='pics/close.png' name='explorer_close'
-       onclick='parent.location.href = parent.right.location.href;'></div>";
-echo "</div>";
+echo '<div id=explorer_close>';
 
-echo "<form method='get' name='get_level' action='" .$_SERVER["PHP_SELF"]. "'>";
+echo "<span role='button' name='explorer_close' class='btn btn-sm btn-ghost-secondary me-1 pe-2' onclick='parent.location.href = parent.right.location.href;''>";
+echo "<i class='ti ti-square-rounded-x'></i>";
+echo "</span>";
+echo '</div>';
+
+echo '</div>';
+
+
+echo "<form method='get' name='get_level' action='" . $CFG_GLPI['root_doc'] . '/plugins/treeview/left.php' . "'>";
 // The IDs (primary key) of the requested nodes are stored in this field
 echo "<input type='hidden' name='nodes' value=''>";
 // Which item type should be opened?
 echo "<input type='hidden' name='openedType' value=''>";
-echo "</form>";
+echo '</form>';
 
 // Print the tree
 $config = new PluginTreeviewConfig();
 $config->buildTreeview();
 
-echo "</body>";
-echo "</html>";
+echo '</body>';
+echo '</html>';

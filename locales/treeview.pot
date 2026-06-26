@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-21 08:15+0000\n"
+"POT-Creation-Date: 2026-05-15 02:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,82 +17,85 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: inc/config.class.php:150 inc/config.class.php:153
-msgid "Comment"
+#: templates/preference.html.twig templates/config.html.twig
+#: templates/profile.html.twig
+msgid "Treeview - Configuration"
 msgstr ""
 
-#: inc/config.class.php:72
-msgid "Display"
+#: templates/preference.html.twig
+msgid "Launch Treeview at GLPI startup"
 msgstr ""
 
-#: inc/config.class.php:128
-msgid "Item name"
-msgstr ""
-
-#: inc/preference.class.php:59
-msgid "Launch the plugin Treeview with GLPI launching"
-msgstr ""
-
-#: inc/config.class.php:142
-msgid "Location name"
-msgstr ""
-
-#: inc/config.class.php:148 inc/config.class.php:153
-msgid "Long name"
-msgstr ""
-
-#: inc/config.class.php:77
+#: templates/config.html.twig
 msgid "New window"
 msgstr ""
 
-#: inc/config.class.php:92
-msgid "Nodes can be highlighted"
-msgstr ""
-
-#: inc/config.class.php:118
-msgid "Only one node within a parent"
-msgstr ""
-
-#: inc/config.class.php:146 inc/config.class.php:150
-msgid "Short name"
-msgstr ""
-
-#: inc/config.class.php:83
-msgid "Should folders be links"
-msgstr ""
-
-#: inc/config.class.php:74
-msgid "Target for all the nodes"
-msgstr ""
-
-#: inc/config.class.php:79
+#: templates/config.html.twig
 msgid "The central console"
 msgstr ""
 
-#: inc/config.class.php:108
-msgid "Tree is drawn with icons"
+#: templates/config.html.twig
+msgid "Target for all the nodes"
 msgstr ""
 
-#: inc/config.class.php:100
+#: templates/config.html.twig
+msgid "Should folders be links"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Nodes can be highlighted"
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Tree is drawn with lines"
 msgstr ""
 
-#: inc/profile.class.php:138 inc/preference.class.php:43
-#: inc/preference.class.php:116 inc/config.class.php:61
-#: inc/config.class.php:220 inc/config.class.php:290 setup.php:116 left.php:42
+#: templates/config.html.twig
+msgid "Tree is drawn with icons"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Only one node within a parent"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "can be expanded at the same time."
+msgstr ""
+
+#: templates/config.html.twig
+#, php-format
+msgid "%1$s / %2$s"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Item name"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Short name"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Long name"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Comment"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Location name"
+msgstr ""
+
+#: templates/profile.html.twig
+msgid "Can use the treeview"
+msgstr ""
+
+#: public/left.php:45 setup.php:133 inc/config.class.php:59
+#: inc/config.class.php:154 inc/preference.class.php:47
 msgid "Tree view"
 msgstr ""
 
-#: inc/profile.class.php:107
-msgid "Use the tree"
-msgstr ""
-
-#: inc/preference.class.php:70
-msgid ""
-"Warning: If there are more than one plugin which be loaded at startup, then "
-"only the first will be used"
-msgstr ""
-
-#: inc/config.class.php:119
-msgid "can be expanded at the same time."
+#: inc/config.class.php:226
+msgid "Assets"
 msgstr ""

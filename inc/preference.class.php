@@ -22,113 +22,112 @@
  * You should have received a copy of the GNU General Public License
  * along with TreeView. If not, see <http://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2007-2022 by Teclib'.
+ * @copyright Copyright (C) 2007-2023 by Teclib'.
  * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
  * @link      https://github.com/pluginsGLPI/treeview
  * -------------------------------------------------------------------------
  */
 
-if (!defined('GLPI_ROOT')) {
-   die("Sorry. You can't access directly to this file");
-}
+use Glpi\Application\View\TemplateRenderer;
 
 /**
  * class plugin_treeview_preference
  * Load and store the preference configuration from the database
 **/
-class PluginTreeviewPreference extends CommonDBTM {
+class PluginTreeviewPreference extends CommonDBTM
+{
+    public static function getMenuContent()
+    {
+        /**
+         * @var array $CFG_GLPI
+         */
+        global $CFG_GLPI;
 
-   static function getMenuContent() {
-      $menu          = [];
-      $menu['title'] = __('Tree view', 'treeview');
-      $menu['page']  = '/' . Plugin::getWebDir('treeview', false) . '/index.php';
-      $menu['icon']  = 'fas fa-sitemap';
-      return $menu;
-   }
+        $menu          = [];
+        $menu['title'] = __s('Tree view', 'treeview');
+        $menu['page']  = '/' . $CFG_GLPI['root_doc'] . 'plugins/treeview/public/index.php';
+        $menu['icon']  = 'ti ti-sitemap';
 
-   function showFormUserPreference($target, $id) {
+        return $menu;
+    }
 
-      $data = plugin_version_treeview();
-      $this->getFromDB($id);
-      echo "<form action='".$target."' method='post'>";
-      echo "<table class='tab_cadre_fixe' cellpadding='5'>";
-      echo "<tr><th colspan='2'>" .sprintf(__('%1$s - %2$s'), $data['name'], $data['version']);
-      echo "</th></tr>";
+    public function showFormUserPreference($target, $id)
+    {
+        $this->getFromDB($id);
+        TemplateRenderer::getInstance()->display(
+            '@treeview/preference.html.twig',
+            [
+                'target'        => $target,
+                'show_on_load'  => $this->fields['show_on_load'],
+                'pref_id'       => $id,
+            ],
+        );
 
-      echo "<tr class='tab_bg_1 center'>";
-      echo "<td>".__('Launch the plugin Treeview with GLPI launching', 'treeview')."</td>";
-      echo "<td>";
-      Dropdown::showYesNo("show_on_load", $this->fields["show_on_load"]);
-      echo "</td></tr>";
+        return true;
+    }
 
-      echo "<tr class='tab_bg_1 center'><td colspan='2'>";
-      echo "<input type='submit' name='plugin_treeview_user_preferences_save' value='".
-             _sx('button', 'Post')."' class='submit'>";
-      echo "<input type='hidden' name='id' value='$id'></td></tr>";
+    public function checkIfPreferenceExists($users_id)
+    {
+        /** @var DBmysql $DB */
+        global $DB;
 
-      echo "<tr class='tab_bg_1 center'>";
-      echo "<td colspan='2'>".__('Warning: If there are more than one plugin which be loaded at startup, then only the first will be used', 'treeview');
-      echo "</td></tr>";
+        $result = $DB->request([
+            'SELECT' => ['id'],
+            'FROM'   => 'glpi_plugin_treeview_preferences',
+            'WHERE'  => ['users_id' => $users_id],
+        ]);
+        if (count($result) > 0) {
+            return $result->current()['id'];
+        }
 
-      echo "</table>";
-      Html::closeForm();
-   }
+        return 0;
+    }
 
+    public function addDefaultPreference($users_id)
+    {
+        $input['users_id']     = $users_id;
+        $input['show_on_load'] = 0;
 
-   function checkIfPreferenceExists($users_id) {
-      global $DB;
+        return $this->add($input);
+    }
 
-      $result = $DB->query("SELECT `id`
-                            FROM `glpi_plugin_treeview_preferences`
-                            WHERE `users_id` = '$users_id'");
-      if ($DB->numrows($result) > 0) {
-         return $DB->result($result, 0, "id");
-      }
-      return 0;
-   }
+    public function checkPreferenceValue($users_id)
+    {
+        /** @var DBmysql $DB */
+        global $DB;
 
+        $result = $DB->request([
+            'SELECT' => ['show_on_load'],
+            'FROM'   => 'glpi_plugin_treeview_preferences',
+            'WHERE'  => ['users_id' => $users_id],
+        ]);
+        if (count($result) > 0) {
+            return $result->current()['show_on_load'];
+        }
 
-   function addDefaultPreference($users_id) {
+        return 0;
+    }
 
-      $input["users_id"]     = $users_id;
-      $input["show_on_load"] = 0;
+    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
+    {
+        if ($item->getType() == 'Preference') {
+            return self::createTabEntry(PluginTreeviewConfig::getTypeName(), 0, $item::getType(), PluginTreeviewConfig::getIcon());
+        }
 
-      return $this->add($input);
-   }
+        return '';
+    }
 
+    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
+    {
+        if ($item->getType() == 'Preference') {
+            $pref    = new self();
+            $pref_ID = $pref->checkIfPreferenceExists(Session::getLoginUserID());
+            if (!$pref_ID) {
+                $pref_ID = $pref->addDefaultPreference(Session::getLoginUserID());
+            }
+            $pref->showFormUserPreference($pref->getFormURL(), $pref_ID);
+        }
 
-   function checkPreferenceValue($users_id) {
-      global $DB;
-
-      $result = $DB->query("SELECT *
-                            FROM `glpi_plugin_treeview_preferences`
-                            WHERE `users_id` = '$users_id' ");
-      if ($DB->numrows($result) > 0) {
-         return $DB->result($result, 0, "show_on_load");
-      }
-      return 0;
-   }
-
-
-   function getTabNameForItem(CommonGLPI $item, $withtemplate = 0) {
-
-      if ($item->getType() == 'Preference') {
-         return __('Tree view', 'treeview');
-      }
-      return '';
-   }
-
-
-   static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0) {
-
-      if ($item->getType() == 'Preference') {
-         $pref = new self();
-         $pref_ID = $pref->checkIfPreferenceExists(Session::getLoginUserID());
-         if (!$pref_ID) {
-             $pref_ID = $pref->addDefaultPreference(Session::getLoginUserID());
-         }
-         $pref->showFormUserPreference($pref->getFormURL(), $pref_ID);
-      }
-      return true;
-   }
+        return true;
+    }
 }

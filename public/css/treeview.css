@@ -1,6 +1,4 @@
-<?php
-
-/**
+/*!
  * -------------------------------------------------------------------------
  * TreeView plugin for GLPI
  * -------------------------------------------------------------------------
@@ -22,22 +20,38 @@
  * You should have received a copy of the GNU General Public License
  * along with TreeView. If not, see <http://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2007-2022 by Teclib'.
+ * @copyright Copyright (C) 2007-2023 by Teclib'.
  * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
  * @link      https://github.com/pluginsGLPI/treeview
  * -------------------------------------------------------------------------
  */
 
-include ('../../../inc/includes.php');
-
-if ($_SESSION["glpiactiveprofile"]["interface"] == "central") {
-   Html::header("TITRE", $_SERVER['PHP_SELF'], "plugins", "pluginexampleexample", "");
-} else {
-   Html::helpHeader("TITRE", $_SERVER['PHP_SELF']);
+body {
+    margin-top:0;
+    margin-left:0;
+    margin-right:0;
 }
 
-//checkTypeRight('PluginExampleExample',"r");
+#explorer_bar {
+    font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    background-color:#2f3f64;
+    color: white;
+    padding: 10px;
+    margin-bottom: 15px;
+}
 
-Search::show('PluginExampleExample');
+#explorer_title {
+    font-family: var(--tblr-body-font-family);
+    font-size: var(--tblr-body-font-size);
+    font-weight: var(--tblr-body-font-weight);
+    line-height: var(--tblr-body-line-height);
+    text-align: var(--tblr-body-text-align);
+    text-size-adjust: 100%;
+    float:left;
+}
 
-Html::footer();
+#explorer_close span {
+    cursor: pointer;
+    color: var(--glpi-mainmenu-fg)
+}
